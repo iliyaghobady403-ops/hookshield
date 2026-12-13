@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Handler audit flags the vulnerable examples only
+        run: |
+          if hookshield scan examples/handlers --no-color; then echo "expected findings"; exit 1; fi
+          for f in secure_express.js secure_flask.py secure_go.go; do hookshield scan examples/handlers/$f; done
+      - name: Live probe against the bundled receivers
+        env:
+          HOOKSHIELD_SECRET: whsec_ci_only_c2VjcmV0
+        run: |
+          python examples/receiver.py --mode secure --port 4242 &
+          python examples/receiver.py --mode vulnerable --port 4243 &
+          sleep 1
+          hookshield probe stripe http://127.0.0.1:4242/webhook --no-color
+          if hookshield probe stripe http://127.0.0.1:4243/webhook --no-color; then echo "expected grade F"; exit 1; fi

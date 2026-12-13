@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="606" viewBox="0 0 1156 606" role="img" aria-label="hookshield scan — webhook handler audit">
+<defs><linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2230"/><stop offset="1" stop-color="#161b26"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="1155" height="605" rx="12" fill="#0d1117" stroke="#30363d"/>
+<path d="M12.5 0.5h1131a12 12 0 0 1 12 12v22.5h-1155v-22.5a12 12 0 0 1 12-12z" fill="url(#bar)"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="578" y="22" fill="#8b949e" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle">hookshield scan — webhook handler audit</text>
+<g font-family="JetBrains Mono,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="13.6">
+<text x="22.0" y="65" fill="#5ff0a8" font-weight="700" xml:space="preserve">$</text>
+<text x="38.8" y="65" fill="#c9d1d9" font-weight="700" xml:space="preserve">hookshield scan examples/handlers</text>
+<text x="22.0" y="103" fill="#c9d1d9" font-weight="700" xml:space="preserve">hookshield 1.0.0 scan</text>
+<text x="215.2" y="103" fill="#7f8aa8" xml:space="preserve">·  7 files</text>
+<text x="38.8" y="141" fill="#c792ea" xml:space="preserve">CRITICAL</text>
+<text x="114.4" y="141" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS002</text>
+<text x="164.8" y="141" fill="#7f8aa8" xml:space="preserve">prefix-compare</text>
+<text x="299.2" y="141" fill="#c9d1d9" xml:space="preserve">Signature checked with startsWith/includes/in — a prefix or substring passes</text>
+<text x="114.4" y="160" fill="#7f8aa8" xml:space="preserve">vulnerable_express.js:22</text>
+<text x="332.8" y="160" fill="#5ee7ff" xml:space="preserve">if (!mine.startsWith(sig)) return res.sendStatus(401);</text>
+<text x="38.8" y="179" fill="#ff6b81" xml:space="preserve">HIGH</text>
+<text x="80.8" y="179" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS010</text>
+<text x="131.2" y="179" fill="#7f8aa8" xml:space="preserve">raw-body-lost</text>
+<text x="257.2" y="179" fill="#c9d1d9" xml:space="preserve">constructEvent() receives req.body after express.json() parsed it — signature checks will fail or be byp</text>
+<text x="114.4" y="198" fill="#7f8aa8" xml:space="preserve">stripe_express.js:9</text>
+<text x="290.8" y="198" fill="#5ee7ff" xml:space="preserve">const event = stripe.webhooks.constructEvent(req.body, req.headers[&quot;stripe-signature&quot;], process.env.</text>
+<text x="38.8" y="217" fill="#ff6b81" xml:space="preserve">HIGH</text>
+<text x="80.8" y="217" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS008</text>
+<text x="131.2" y="217" fill="#7f8aa8" xml:space="preserve">unverified-webhook-route</text>
+<text x="349.6" y="217" fill="#c9d1d9" xml:space="preserve">Webhook route accepts requests without any signature verification — anyone can POST fake even</text>
+<text x="114.4" y="236" fill="#7f8aa8" xml:space="preserve">unverified_route.py:6</text>
+<text x="307.6" y="236" fill="#5ee7ff" xml:space="preserve">@app.route(&quot;/webhook/payments&quot;, methods=[&quot;POST&quot;])</text>
+<text x="38.8" y="255" fill="#ff6b81" xml:space="preserve">HIGH</text>
+<text x="80.8" y="255" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS006</text>
+<text x="131.2" y="255" fill="#7f8aa8" xml:space="preserve">hardcoded-secret</text>
+<text x="282.4" y="255" fill="#c9d1d9" xml:space="preserve">Webhook signing secret hard-coded in source — load it from the environment / a secret manager</text>
+<text x="114.4" y="274" fill="#7f8aa8" xml:space="preserve">vulnerable_express.js:7</text>
+<text x="324.4" y="274" fill="#5ee7ff" xml:space="preserve">const WEBHOOK_SECRET = &quot;whsec_4f8b2c1d9e7a6b5c3d2e1f0a9b8c7d6e&quot;;</text>
+<text x="38.8" y="293" fill="#ff6b81" xml:space="preserve">HIGH</text>
+<text x="80.8" y="293" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS004</text>
+<text x="131.2" y="293" fill="#7f8aa8" xml:space="preserve">parsed-body-signed</text>
+<text x="299.2" y="293" fill="#c9d1d9" xml:space="preserve">HMAC computed over re-serialised JSON instead of the raw request body</text>
+<text x="114.4" y="312" fill="#7f8aa8" xml:space="preserve">vulnerable_express.js:11</text>
+<text x="332.8" y="312" fill="#5ee7ff" xml:space="preserve">const digest = &quot;sha256=&quot; + crypto.createHmac(&quot;sha256&quot;, WEBHOOK_SECRET).update(JSON.stringify(re</text>
+<text x="38.8" y="331" fill="#ff6b81" xml:space="preserve">HIGH</text>
+<text x="80.8" y="331" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS001</text>
+<text x="131.2" y="331" fill="#7f8aa8" xml:space="preserve">timing-unsafe-compare</text>
+<text x="324.4" y="331" fill="#c9d1d9" xml:space="preserve">Signature compared with ==/=== instead of a constant-time function</text>
+<text x="114.4" y="350" fill="#7f8aa8" xml:space="preserve">vulnerable_express.js:12</text>
+<text x="332.8" y="350" fill="#5ee7ff" xml:space="preserve">if (signature === digest) {</text>
+<text x="38.8" y="369" fill="#ff6b81" xml:space="preserve">HIGH</text>
+<text x="80.8" y="369" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS009</text>
+<text x="131.2" y="369" fill="#7f8aa8" xml:space="preserve">verification-bypass</text>
+<text x="307.6" y="369" fill="#c9d1d9" xml:space="preserve">Signature verification can be switched off</text>
+<text x="114.4" y="388" fill="#7f8aa8" xml:space="preserve">vulnerable_flask.py:11</text>
+<text x="316.0" y="388" fill="#5ee7ff" xml:space="preserve">SKIP_SIGNATURE_CHECK = os.getenv(&quot;SKIP_SIGNATURE_CHECK&quot;) == &quot;1&quot;</text>
+<text x="38.8" y="407" fill="#ff6b81" xml:space="preserve">HIGH</text>
+<text x="80.8" y="407" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS004</text>
+<text x="131.2" y="407" fill="#7f8aa8" xml:space="preserve">parsed-body-signed</text>
+<text x="299.2" y="407" fill="#c9d1d9" xml:space="preserve">HMAC computed over re-serialised JSON instead of the raw request body</text>
+<text x="114.4" y="426" fill="#7f8aa8" xml:space="preserve">vulnerable_flask.py:18</text>
+<text x="316.0" y="426" fill="#5ee7ff" xml:space="preserve">digest = base64.b64encode(hmac.new(SECRET.encode(), json.dumps(request.json).encode(), hashlib.sh</text>
+<text x="38.8" y="445" fill="#ff6b81" xml:space="preserve">HIGH</text>
+<text x="80.8" y="445" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS001</text>
+<text x="131.2" y="445" fill="#7f8aa8" xml:space="preserve">timing-unsafe-compare</text>
+<text x="324.4" y="445" fill="#c9d1d9" xml:space="preserve">Signature compared with ==/=== instead of a constant-time function</text>
+<text x="114.4" y="464" fill="#7f8aa8" xml:space="preserve">vulnerable_flask.py:19</text>
+<text x="316.0" y="464" fill="#5ee7ff" xml:space="preserve">if digest != request.headers.get(&quot;X-Shopify-Hmac-Sha256&quot;):</text>
+<text x="38.8" y="483" fill="#ffcb6b" xml:space="preserve">MEDIUM</text>
+<text x="97.6" y="483" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS005</text>
+<text x="148.0" y="483" fill="#7f8aa8" xml:space="preserve">missing-timestamp-check</text>
+<text x="358.0" y="483" fill="#c9d1d9" xml:space="preserve">Timestamped scheme verified without checking the timestamp age (replayable)</text>
+<text x="114.4" y="502" fill="#7f8aa8" xml:space="preserve">vulnerable_express.js:19</text>
+<text x="332.8" y="502" fill="#5ee7ff" xml:space="preserve">const ts = req.headers[&quot;x-slack-request-timestamp&quot;];</text>
+<text x="38.8" y="521" fill="#ffcb6b" xml:space="preserve">MEDIUM</text>
+<text x="97.6" y="521" fill="#c9d1d9" font-weight="700" xml:space="preserve">HS007</text>
+<text x="148.0" y="521" fill="#7f8aa8" xml:space="preserve">weak-hmac</text>
+<text x="240.4" y="521" fill="#c9d1d9" xml:space="preserve">HMAC-SHA1/MD5 used for webhook signatures</text>
+<text x="114.4" y="540" fill="#7f8aa8" xml:space="preserve">vulnerable_flask.py:18</text>
+<text x="316.0" y="540" fill="#5ee7ff" xml:space="preserve">digest = base64.b64encode(hmac.new(SECRET.encode(), json.dumps(request.json).encode(), hashlib.sh</text>
+<text x="38.8" y="578" fill="#c9d1d9" font-weight="700" xml:space="preserve">Summary: </text>
+<text x="114.4" y="578" fill="#c9d1d9" xml:space="preserve">1 critical  8 high  2 medium</text>
+</g>
+</svg>

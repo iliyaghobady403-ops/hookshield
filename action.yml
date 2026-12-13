@@ -1,0 +1,31 @@
+name: "hookshield"
+description: "Audit webhook handler code for signature-verification bugs (timing-unsafe compares, parsed bodies, missing replay protection)"
+author: "Abzarino Security"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  path:
+    description: "Directory to scan"
+    default: "."
+  fail-on:
+    description: "critical | high | medium | low | never"
+    default: "high"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install hookshield
+      shell: bash
+      run: python -m pip install --quiet "${GITHUB_ACTION_PATH}"
+    - name: Scan webhook handlers
+      shell: bash
+      env:
+        HS_PATH: ${{ inputs.path }}
+        HS_FAIL: ${{ inputs.fail-on }}
+      run: |
+        hookshield scan "$HS_PATH" -f markdown --fail-on never >> "$GITHUB_STEP_SUMMARY"
+        hookshield scan "$HS_PATH" -f sarif -o hookshield.sarif --fail-on never
+        hookshield scan "$HS_PATH" --fail-on "$HS_FAIL"

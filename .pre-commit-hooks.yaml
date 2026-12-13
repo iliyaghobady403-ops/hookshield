@@ -1,0 +1,6 @@
+- id: hookshield
+  name: hookshield (webhook handler audit)
+  entry: hookshield scan
+  language: python
+  pass_filenames: true
+  types_or: [python, javascript, ts, go, ruby, php, java, c#]
