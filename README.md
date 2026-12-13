@@ -23,6 +23,9 @@
 
 <p align="center"><img src="assets/demo.svg" alt="hookshield probing a vulnerable webhook receiver" width="100%"></p>
 
+
+Created by [@qyyur](https://t.me/qyyur).
+
 ## Why
 
 Webhook verification is copy-pasted code that is almost never tested. The classic bugs — comparing with `===`, verifying `JSON.stringify(req.body)` instead of raw bytes, no timestamp tolerance, accepting any signature when the header is missing — all *look* like they work in the happy path. hookshield tests the unhappy paths.
@@ -124,3 +127,7 @@ Signing is verified against the providers' **published test vectors** (GitHub, S
 MIT © Abzarino Security — part of the [Abzarino Security Labs](https://github.com/iliyaghobady403-ops) toolset.
 
 ⭐ If hookshield caught a forgeable endpoint, a star helps other developers find it.
+
+## Creator
+
+Created by [@qyyur](https://t.me/qyyur) · Telegram: https://t.me/qyyur
