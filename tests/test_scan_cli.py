@@ -94,3 +94,13 @@ def test_providers_listing(capsys):
     assert main(["providers"]) == 0
     out = capsys.readouterr().out
     assert "stripe" in out and "HS010" in out
+
+
+def test_scan_missing_path_is_an_error(capsys):
+    assert main(["scan", "/definitely/not/here"]) == 2
+    assert "path not found" in capsys.readouterr().err
+
+
+def test_sign_missing_body_file_is_clean_error(capsys):
+    assert main(["sign", "github", "--secret", "x", "--body", "nope.json"]) == 2
+    assert "cannot read --body" in capsys.readouterr().err

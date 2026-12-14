@@ -125,6 +125,9 @@ def main(argv=None) -> int:
             print(f"{rid}  {sev:<8} {n:<26} {d}")
         return 0
     if args.cmd == "scan":
+        if not os.path.exists(args.path):
+            print(f"hookshield: path not found: {args.path}", file=sys.stderr)
+            return 2
         findings, files = scan_path(args.path)
         fmt = {"text": lambda: scan_text(findings, files, color=not args.no_color and not args.output and use_color()),
                "json": lambda: scan_json(findings, files), "markdown": lambda: scan_markdown(findings, files),
@@ -139,7 +142,12 @@ def main(argv=None) -> int:
 
     provider = _provider(args)
     secret = _secret(args)
-    body = _body(args, provider)
+    try:
+        body = _body(args, provider)
+    except OSError as e:
+        print(f"hookshield: cannot read --body {args.body!r}: {e.strerror or e}. "
+              "--body takes a payload file path ('-' for stdin)", file=sys.stderr)
+        return 2
 
     if args.cmd == "sign":
         headers = {"Content-Type": provider.content_type, **provider.sign(secret, body, ts=args.timestamp, url=args.url)}
@@ -153,11 +161,11 @@ def main(argv=None) -> int:
                 print(f"{k}: {v}")
             print(f"Content-Length: {len(body)}\n\n{body.decode('utf-8', 'replace')}")
         else:
-            parts = ["curl", "-sS", "-X", "POST", args.url]
-            for k, v in headers.items():
-                parts += ["-H", f"{k}: {v}"]
-            parts += ["--data-binary", body.decode("utf-8", "replace")]
-            print(" \\\n  ".join(shlex.quote(x) for x in parts))
+            q = shlex.quote
+            lines = [f"curl -sS -X POST {q(args.url)}"]
+            lines += [f"-H {q(f'{k}: {v}')}" for k, v in headers.items()]
+            lines.append(f"--data-binary {q(body.decode('utf-8', 'replace'))}")
+            print(" \\\n  ".join(lines))
         return 0
 
     if args.cmd == "verify":
